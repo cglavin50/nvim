@@ -11,6 +11,8 @@ require("plugins.obsidian")
 
 require("plugins.indent")
 
--- require("plugins.eslint") -- TODO: requires additional configuration
+require("plugins.eslint") -- TODO: requires additional configuration
 
 require("plugins.diffview")
+
+require("plugins.gitsigns")

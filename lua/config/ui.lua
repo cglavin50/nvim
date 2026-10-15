@@ -29,6 +29,7 @@ vim.pack.add({
   "https://github.com/nyoom-engineering/oxocarbon.nvim",
   "https://github.com/projekt0n/github-nvim-theme",
   "https://github.com/yazeed1s/oh-lucy.nvim",
+  "https://github.com/sainnhe/edge",
 })
 
 -- Using before and after.
@@ -39,6 +40,13 @@ require("themery").setup({
       colorscheme = "github_dark",
       before = [[
         vim.opt.background = "dark"
+      ]],
+    },
+    {
+      name = "Edge Light",
+      colorscheme = "edge",
+      before = [[
+        vim.opt.background = 'light'
       ]],
     },
     {

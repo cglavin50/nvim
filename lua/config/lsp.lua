@@ -22,6 +22,17 @@ local servers = {
 
   emmet_language_server = {},
 
+  gopls = {
+    settings = {
+      gopls = {
+        gofumpt = true,
+        staticcheck = true,
+        usePlaceholders = true,
+        completeUnimported = true,
+      },
+    },
+  },
+
   -- Special Lua Config, as recommended by neovim help docs
   lua_ls = {
     on_init = function(client)
@@ -72,11 +83,21 @@ local formatters = {
 
   -- Nix
   "alejandra",
+
+  -- Go
+  "goimports",
+  "gofumpt",
+}
+
+local linters = {
+  -- Go (used by vim-go's :GoMetaLinter/:GoLint)
+  "golangci-lint",
 }
 
 -- install all servers + formatters/linters
 require("mason").setup({})
 local ensure_installed = vim.list_extend(vim.tbl_keys(servers), formatters)
+ensure_installed = vim.list_extend(ensure_installed, linters)
 require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
 -- enable the servers
@@ -97,6 +118,7 @@ require("conform").setup({
     javascript = { "prettierd" },
     svelte = { "prettierd" },
     nix = { "alejandra" },
+    go = { "goimports", "gofumpt" },
   },
 
   format_on_save = {

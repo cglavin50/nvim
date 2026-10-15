@@ -15,7 +15,8 @@
     # shell utilities, native build toolchains Mason shells out to when a
     # package has no prebuilt release (treesitter parsers need a C
     # compiler; nil_ls's Mason installer runs `cargo install` from
-    # source), and stylua as a standalone formatter CLI. LSP
+    # source; gopls/gofumpt/goimports are installed via `go install`),
+    # and stylua as a standalone formatter CLI. LSP
     # servers/formatters that Mason already tracks via ensure_installed
     # (see lua/config/lsp.lua) belong there, not here — avoids two
     # managers installing the same binary under different paths.
@@ -28,6 +29,7 @@
         gnumake
         cargo
         rustc
+        go
         nodejs_22
         stylua
       ];

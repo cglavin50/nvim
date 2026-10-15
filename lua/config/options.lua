@@ -30,8 +30,8 @@ vim.o.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" } -- how we show tab, trail, etc
 
 -- tab/indent
-vim.opt.tabstop = 2
-vim.opt.shiftwidth = 2 -- indent width
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4 -- indent width
 vim.opt.expandtab = true -- use spaces
 vim.o.breakindent = true
 vim.o.autoindent = true
