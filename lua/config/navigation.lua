@@ -2,8 +2,6 @@
 -- currently relying on yazi for learning a codebase, with netrw for basic file operations
 -- telescope is used for menus/searching
 
--- TODO: make it easy to access hidden files (at least .env)
-
 vim.pack.add({
   "https://github.com/nvim-telescope/telescope.nvim", -- TODO: replace with mini.pick
   "https://github.com/nvim-lua/plenary.nvim",
@@ -16,6 +14,39 @@ vim.keymap.set("n", "<leader>E", vim.cmd.Ex, { desc = "[E]xplore files" }) -- TO
 vim.keymap.set("n", "<leader>-", "<cmd>Yazi<CR>", { desc = "Yazi explore" })
 
 local builtin = require("telescope.builtin")
+local hidden_dir_patterns = { "^%.[^/]*/", "/%.[^/]*/" }
+local excluded_globs = {
+  "!**/.git/**",
+  "!**/.vscode/**",
+  "!**/node_modules/**",
+  "!**/dist/**",
+  "!**/build/**",
+  "!**/coverage/**",
+  "!**/*.tsbuildinfo",
+  "!**/yarn.lock",
+  "!**/pnpm-lock.yaml",
+  "!**/package-lock.json",
+  "!**/npm-shrinkwrap.json",
+  "!**/bun.lock",
+  "!**/bun.lockb",
+}
+local rg_args = { "--hidden", "--no-ignore-vcs" }
+for _, glob in ipairs(excluded_globs) do
+  vim.list_extend(rg_args, { "--glob", glob })
+end
+require("telescope").setup({
+  pickers = {
+    find_files = {
+      find_command = vim.list_extend({ "rg", "--files" }, rg_args),
+      file_ignore_patterns = hidden_dir_patterns,
+    },
+    live_grep = {
+      additional_args = rg_args,
+      file_ignore_patterns = hidden_dir_patterns,
+    },
+  },
+})
+
 -- Enable Telescope extensions if they are installed
 pcall(require("telescope").load_extension, "fzf")
 pcall(require("telescope").load_extension, "ui-select")
