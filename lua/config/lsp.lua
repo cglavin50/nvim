@@ -22,6 +22,8 @@ local servers = {
 
   emmet_language_server = {},
 
+  tinymist = {},
+
   gopls = {
     settings = {
       gopls = {
@@ -188,6 +190,24 @@ vim.api.nvim_create_autocmd("LspAttach", {
       map("<leader>th", function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
       end, "[T]oggle Inlay [H]ints")
+    end
+
+    -- Tinymist: live browser preview and PDF export (via LSP commands).
+    -- `tinymist.startDefaultPreview` opens the builtin SVG preview server
+    -- (no CLI needed); `tinymist.exportPdf` shells out to the `typst` binary.
+    if client and client.name == "tinymist" then
+      map("<leader>tp", function()
+        vim.lsp.buf_request(0, "workspace/executeCommand", {
+          command = "tinymist.startDefaultPreview",
+        })
+      end, "[T]inymist [P]review")
+
+      map("<leader>te", function()
+        vim.lsp.buf_request(0, "workspace/executeCommand", {
+          command = "tinymist.exportPdf",
+          arguments = { vim.uri_from_bufnr(0) },
+        })
+      end, "[T]inymist [E]xport PDF")
     end
   end,
 })

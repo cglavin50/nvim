@@ -21,3 +21,5 @@ require("plugins.codediff")
 require("plugins.gitsigns")
 
 require("plugins.toggleterm")
+
+require("plugins.vim-go")

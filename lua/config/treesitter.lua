@@ -25,6 +25,7 @@ local parsers = {
   "typescript",
   "javascript",
   "svelte",
+  "typst",
 }
 require("nvim-treesitter").install(parsers)
 

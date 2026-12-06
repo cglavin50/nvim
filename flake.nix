@@ -32,6 +32,9 @@
         go
         nodejs_22
         stylua
+        # Typst CLI: tinymist's `tinymist.exportPdf` shells out to this
+        # (live browser preview via `tinymist.preview` needs no CLI).
+        typst
       ];
 
     homeModule = {

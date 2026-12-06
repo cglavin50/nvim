@@ -31,6 +31,14 @@ vim.pack.add({
   "https://github.com/yazeed1s/oh-lucy.nvim",
   "https://github.com/sainnhe/edge",
   { src = "https://github.com/ember-theme/nvim", name = "ember" },
+  "https://github.com/daedlock/matugen.nvim",
+})
+
+-- Wallpaper-adaptive colorscheme driven by matugen (see
+-- ~/dotfiles/modules/programs/matugen/). Reads the Material You JSON
+-- template emitted by the `nvim` matugen template and hot-reloads on change.
+require("matugen").setup({
+  colors_path = "~/.config/matugen/colors.json",
 })
 
 -- Using before and after.
@@ -110,6 +118,20 @@ require("themery").setup({
     {
       name = "Ember Dark",
       colorscheme = "ember",
+      before = [[
+        vim.o.background = "dark"
+      ]],
+    },
+    {
+      name = "Matugen Light",
+      colorscheme = "matugen",
+      before = [[
+        vim.o.background = "light"
+      ]],
+    },
+    {
+      name = "Matugen Dark",
+      colorscheme = "matugen",
       before = [[
         vim.o.background = "dark"
       ]],
