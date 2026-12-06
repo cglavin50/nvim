@@ -30,6 +30,7 @@ vim.pack.add({
   "https://github.com/projekt0n/github-nvim-theme",
   "https://github.com/yazeed1s/oh-lucy.nvim",
   "https://github.com/sainnhe/edge",
+  { src = "https://github.com/ember-theme/nvim", name = "ember" },
 })
 
 -- Using before and after.
@@ -95,6 +96,20 @@ require("themery").setup({
     {
       name = "OXO Carbon Dark",
       colorscheme = "oxocarbon",
+      before = [[
+        vim.o.background = "dark"
+      ]],
+    },
+    {
+      name = "Ember Light",
+      colorscheme = "ember-light",
+      before = [[
+        vim.o.background = "light"
+      ]],
+    },
+    {
+      name = "Ember Dark",
+      colorscheme = "ember",
       before = [[
         vim.o.background = "dark"
       ]],
