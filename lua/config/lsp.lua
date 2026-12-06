@@ -195,12 +195,46 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Tinymist: live browser preview and PDF export (via LSP commands).
     -- `tinymist.startDefaultPreview` opens the builtin SVG preview server
     -- (no CLI needed); `tinymist.exportPdf` shells out to the `typst` binary.
+    --
+    -- A browsing preview follows tinymist's *focused* document, which nvim
+    -- never reports: opening or focusing any other .typ buffer silently
+    -- redirects the preview and it breaks on non-main files. Pin the current
+    -- file as main first — the user pin always wins over the preview's
+    -- focus-following. `<leader>tu` unpins.
     if client and client.name == "tinymist" then
       map("<leader>tp", function()
-        vim.lsp.buf_request(0, "workspace/executeCommand", {
-          command = "tinymist.startDefaultPreview",
-        })
-      end, "[T]inymist [P]review")
+        local bufnr = vim.api.nvim_get_current_buf()
+        local path = vim.api.nvim_buf_get_name(bufnr)
+        local function preview()
+          client:exec_cmd({
+            title = "Preview",
+            command = "tinymist.startDefaultPreview",
+          }, { bufnr = bufnr })
+        end
+        if path == "" then
+          -- Unsaved buffer: nothing to pin, just start the preview.
+          return preview()
+        end
+        client:exec_cmd({
+          title = "Pin Main",
+          command = "tinymist.pinMain",
+          arguments = { path },
+        }, { bufnr = bufnr }, function(err)
+          if err then
+            vim.notify("tinymist pin failed: " .. tostring(err.message or err), vim.log.levels.ERROR)
+            return
+          end
+          preview()
+        end)
+      end, "[T]inymist [P]review (pin main + open)")
+
+      map("<leader>tu", function()
+        client:exec_cmd({
+          title = "Unpin Main",
+          command = "tinymist.pinMain",
+          arguments = { vim.v.null },
+        }, { bufnr = 0 })
+      end, "[T]inymist [U]npin main")
 
       map("<leader>te", function()
         vim.lsp.buf_request(0, "workspace/executeCommand", {
